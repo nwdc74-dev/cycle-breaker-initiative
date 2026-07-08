@@ -1,0 +1,74 @@
+# Cycle Breaker Initiative LLC — Website
+
+A static, no-build-step website for Cycle Breaker Initiative LLC.
+Plain HTML + CSS + a small amount of vanilla JavaScript. No framework,
+no bundler, no server code — the whole site is this folder.
+
+## What's in the folder
+
+| File / folder | What it is |
+|---|---|
+| `index.html` | Home page (includes the Discovery Consultation form) |
+| `about.html` | About the Founder & CEO |
+| `partner-with-us.html` | Engagement models + partner and facilitator/volunteer intake forms |
+| `css/style.css` | All styling |
+| `js/main.js` | Navigation, forms, and small interactions — **client settings at the top** |
+| `assets/` | Logo, favicon, social-share image (currently placeholders) |
+| `ASSETS_TODO.md` | Checklist of everything still to supply or replace before launch |
+
+## Try it locally
+
+Double-click `index.html`. That's it — everything runs in the browser.
+(The Google Fonts load from the internet; offline, the site falls back to
+system fonts and still works.)
+
+## Hosting option 1 — Netlify drag-and-drop (easiest, free)
+
+1. Go to <https://app.netlify.com/drop> (create a free account if asked).
+2. Drag this entire folder onto the page.
+3. Netlify gives you a live URL immediately. To use `cyclebreakerinitiative.com`,
+   open **Domain settings → Add custom domain** and follow the DNS instructions.
+
+To update the site later: make your edits, then drag the folder onto the
+same page again (or connect the folder to a Git repository for automatic deploys).
+
+## Hosting option 2 — Vercel
+
+1. Go to <https://vercel.com/new> and sign up (free).
+2. Choose **Deploy without Git → Upload**, and upload this folder
+   (or install the Vercel CLI and run `vercel` inside the folder).
+3. Add your custom domain under **Settings → Domains**.
+
+## Hosting option 3 — cPanel / any shared host
+
+1. Log in to your hosting control panel and open the **File Manager**
+   (or connect with FTP using the credentials your host gave you).
+2. Open the website root folder — usually `public_html/`.
+3. Upload **the contents of this folder** (not the folder itself), keeping the
+   structure intact: `index.html` at the top level, with the `css/`, `js/`,
+   and `assets/` folders beside it.
+4. Visit your domain — the site is live.
+
+## Making the forms work (required before launch)
+
+The three forms (discovery consultation, partnership inquiry,
+facilitator/volunteer interest) are wired for **Formspree**:
+
+1. Create a free account at <https://formspree.io>.
+2. Create a form for each intake (or one shared form) and copy its ID —
+   it looks like `https://formspree.io/f/abcdwxyz`.
+3. In `index.html` and `partner-with-us.html`, replace every
+   `YOUR_FORM_ID` in the forms' `action` attributes with your real ID.
+
+Until you do this, the forms deliberately show a "not connected yet" notice
+with your email address instead of pretending to send — nothing is lost silently.
+
+Note: the optional file-upload field on the partnership form requires a paid
+Formspree plan. On the free plan, delete that field (marked with a comment)
+and partners can email documents instead.
+
+## Before you launch
+
+Work through `ASSETS_TODO.md` — it lists every placeholder (logo, headshot,
+bio, capability statement PDF, form IDs, social links) and exactly where each
+one lives in the code.
