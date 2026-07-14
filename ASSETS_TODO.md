@@ -18,9 +18,12 @@ today with the placeholders, but launch is not complete until this list is done.
 - [ ] **Shanita Weeden headshot** (portrait orientation, ~800×1000px or larger).
   In `about.html`, replace the `<figure class="headshot-placeholder">` block —
   the swap instructions are in the HTML comment directly above it.
-- [ ] **Approved bio text.** In `about.html`, replace the
-  `<div class="placeholder-note">` block with the final biography.
-  Only include credentials and biographical details Shanita confirms in writing.
+- [x] **Approved bio text.** ~~Received July 2026~~ — full biography, education,
+  military service (confirmed in writing), certifications, memberships, honors,
+  and media links are now live on `about.html`.
+- [ ] **Publication titles.** Shanita's materials list self-published works
+  (2010, 2012, 2023) without titles. Add the titles to the Publications list
+  in `about.html` (marked with a TODO comment) when she provides them.
 
 ## 3. Capability Statement PDF
 
@@ -64,9 +67,22 @@ today with the placeholders, but launch is not complete until this list is done.
   "Featured Video" section in `index.html`.
   If no video is ready at launch, delete that whole `<section>` — the page
   reads fine without it.
-- [ ] `about.html` also contains a commented-out media section — enable it
-  only with a verified segment link, and name the outlet only if the link
-  is genuinely from that outlet.
+- [x] ~~Media feature verification~~ — NBC Washington and Capital Area Food
+  Bank links were supplied and are now live (framed as founder recognition)
+  on `index.html` and `about.html`.
+- [ ] **UDC Foundation feature link** — the Make-a-Way Scholarship feature is
+  listed without a link; add one to the media list in `about.html` (marked
+  with a TODO comment) if a URL exists.
+
+## 7b. Recognition logos (optional upgrade)
+
+- [ ] The "Founder Recognition" strip on `index.html` is intentionally
+  **text-only**. Before swapping in organization logos (NBC Washington,
+  Capital Area Food Bank, UDC/UDC Foundation, Thomas Edison State University,
+  Google), obtain each organization's permission / check its brand guidelines —
+  education and certification logos must represent earned credentials only and
+  must not imply endorsement. Swap instructions are in the HTML comment above
+  the strip.
 
 ## 8. Social-share image
 
@@ -85,7 +101,11 @@ today with the placeholders, but launch is not complete until this list is done.
 ## Integrity reminders (do not undo these)
 
 - No SDVOSB / MBE / Section 508 / FERPA / SOC 2 badges or claims — CBI does
-  not currently hold these certifications.
-- No veteran or military framing unless confirmed in writing (a commented
-  block exists in `about.html` for that case).
+  not currently hold these certifications. (Shanita's National Guard service
+  is confirmed in writing and appears in her bio — but "veteran-owned"
+  *certifications* like VOSB/SDVOSB remain unheld and must not be displayed
+  as badges.)
+- Founder recognition (NBC Washington, Capital Area Food Bank, UDC) is framed
+  as recognition earned by Shanita — keep it framed that way; it is not a CBI
+  client list or endorsement.
 - No invented metrics, client counts, or media features.

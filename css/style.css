@@ -18,6 +18,8 @@
   --emerald-deep: #246437;   /* hover state */
   --gold: #C9A227;
   --gold-deep: #A8871D;      /* hover state */
+  --plum: #4B2A66;           /* subtle accent, per client direction — recognition
+                                and credentials elements only, never dominant */
 
   --ink: var(--navy);
   --ink-muted: #42586E;                    /* 7.2:1 on white */
@@ -774,6 +776,132 @@ blockquote.partner-quote footer strong { color: var(--white); font-weight: 600; 
 .text-center { text-align: center; }
 .mt-0 { margin-top: 0; }
 .mb-0 { margin-bottom: 0; }
+
+/* ---- Founder recognition strip ---- */
+.recognition {
+  background: var(--white);
+  border-bottom: 1px solid var(--hairline);
+  padding-block: var(--s-5);
+}
+.recognition-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin: 0 0 var(--s-3);
+  text-align: center;
+}
+.recognition-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3) var(--s-8);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+.recognition-list a { text-decoration: none; }
+.recognition-list a:hover strong { color: var(--plum); }
+.recognition-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--navy);
+  transition: color 160ms var(--ease);
+}
+.recognition-list a strong { text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
+.recognition-list span {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  max-width: 26rem;
+  margin-top: 0.25rem;
+}
+.recognition-note {
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  margin: var(--s-3) 0 0;
+}
+
+/* ---- Founder credentials (About) ---- */
+.cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3); }
+@media (max-width: 720px) { .cred-grid { grid-template-columns: 1fr; } }
+.cred-card {
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--plum);
+  padding: var(--s-4);
+}
+.cred-card h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin-bottom: var(--s-2);
+}
+.cred-card ul { list-style: none; margin: 0; padding: 0; }
+.cred-card li {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.cred-card li:last-child { border-bottom: 0; }
+.cred-card li strong { color: var(--navy); font-weight: 600; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-1); list-style: none; margin: var(--s-2) 0 0; padding: 0; }
+.chips li {
+  border: 1px solid var(--hairline);
+  background: var(--white);
+  padding: 0.375rem 0.875rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--navy);
+}
+
+/* ---- Founder media & honors (About) ---- */
+.media-list { list-style: none; margin: 0; padding: 0; }
+.media-list li {
+  border-left: 2px solid var(--plum);
+  padding: 0.25rem 0 0.25rem var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.media-list strong { display: block; font-family: var(--font-display); font-size: 1.125rem; color: var(--navy); }
+.media-list p { font-size: var(--fs-sm); color: var(--ink-muted); margin: 0.25rem 0 0; }
+.media-list a { font-size: var(--fs-sm); }
+
+.honors-list { list-style: none; margin: 0; padding: 0; }
+.honors-list li {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.honors-list li strong { color: var(--navy); font-weight: 600; }
+
+/* ---- Founder vision statement (About) ---- */
+.vision-band { max-width: 52rem; margin-inline: auto; text-align: center; }
+.vision-band .cycle-rule--short { margin: 0 auto var(--s-4); }
+.vision-band p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  line-height: 1.5;
+  color: var(--navy);
+}
+.vision-band .vision-attrib {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
 
 /* ---- Scroll reveal (JS adds .reveal-ready; reduced motion opts out) ---- */
 .reveal { opacity: 1; transform: none; }
