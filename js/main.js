@@ -7,16 +7,27 @@
      See ASSETS_TODO.md for step-by-step instructions.
      ====================================================================== */
 
-  // 1. Capability Statement PDF.
+  // 1. Capability Statement PDF (delivered through the gated capture modal).
   //    Upload the PDF into the /assets folder and set the path here, e.g.:
   //    var CAPABILITY_STATEMENT_URL = 'assets/cbi-capability-statement.pdf';
+  //    While empty, the modal's success state promises email delivery instead
+  //    of showing a download link.
+  //
+  //    TODO (client — honesty note): on a static site the gate is LEAD
+  //    CAPTURE, not true IP protection. Anyone with the PDF's URL can still
+  //    open it directly. If genuinely restricting access matters, deliver the
+  //    file only via the form backend / email autoresponder (tokenized or
+  //    emailed), and do NOT store it at a guessable public path like /assets.
   var CAPABILITY_STATEMENT_URL = '';
 
-  // 2. Form endpoints are set per-form in the HTML via the form's `action`
-  //    attribute (look for "YOUR_FORM_ID"). Until an endpoint is configured,
-  //    each form shows an honest "not connected yet" notice with a mailto
-  //    fallback instead of pretending to send.
-  var CONTACT_EMAIL = 'cyclebreakerinitiative@gmail.com';
+  // 2. Where form submissions and email fallbacks go. Single source of truth —
+  //    change it here and every mailto link / notice on the site updates.
+  //    NOTE: the Formspree forms themselves deliver to whatever inbox the
+  //    Formspree account is configured with — set THAT to this same address.
+  //    The domain inbox must be live before launch (see ASSETS_TODO.md).
+  var CONTACT_EMAIL = 'partnerships@cyclebreakerinitiative.com';
+  var CONTACT_PHONE_DISPLAY = '(202) 340-1052';
+  var CONTACT_PHONE_TEL = '+12023401052';
 
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -117,7 +128,7 @@
           showStatus(
             'This form is not connected to an inbox yet (the Formspree endpoint still needs to be added — see ASSETS_TODO.md). ' +
             'In the meantime, please email us directly at <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> ' +
-            'or call <a href="tel:+12406870713">(240) 687-0713</a>.',
+            'or call <a href="tel:' + CONTACT_PHONE_TEL + '">' + CONTACT_PHONE_DISPLAY + '</a>.',
             true
           );
           return;
@@ -155,22 +166,87 @@
     });
   }
 
-  /* ---------- Capability Statement download ---------- */
-  function initCapabilityLinks() {
-    var links = document.querySelectorAll('[data-capability-statement]');
-    links.forEach(function (link) {
+  /* ---------- Capability Statement gated capture modal ----------
+     Every [data-capability-statement] button opens the modal instead of
+     linking to the PDF. This is honest LEAD CAPTURE, not IP protection —
+     see the TODO on CAPABILITY_STATEMENT_URL above. */
+  function initCapabilityModal() {
+    var overlay = document.querySelector('[data-capability-modal]');
+    var openers = document.querySelectorAll('[data-capability-statement]');
+    if (!overlay) return;
+
+    var dialog = overlay.querySelector('.modal');
+    var closeBtn = overlay.querySelector('[data-modal-close]');
+    var lastOpener = null;
+
+    // Success state: show the download link only when a PDF is configured;
+    // otherwise promise email delivery (which the backend must fulfil).
+    var downloadLink = overlay.querySelector('[data-capability-download]');
+    var emailPromise = overlay.querySelector('[data-capability-email-note]');
+    if (downloadLink && emailPromise) {
       if (CAPABILITY_STATEMENT_URL) {
-        link.setAttribute('href', CAPABILITY_STATEMENT_URL);
-        link.setAttribute('download', '');
-        return;
+        downloadLink.setAttribute('href', CAPABILITY_STATEMENT_URL);
+        downloadLink.hidden = false;
+        emailPromise.hidden = true;
+      } else {
+        downloadLink.hidden = true;
+        emailPromise.hidden = false;
       }
-      link.addEventListener('click', function (e) {
-        e.preventDefault();
-        window.location.href =
-          'mailto:' + CONTACT_EMAIL +
-          '?subject=' + encodeURIComponent('Capability Statement request') +
-          '&body=' + encodeURIComponent('Hello — please send me the Cycle Breaker Initiative capability statement.');
+    }
+
+    function focusables() {
+      var nodes = dialog.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])'
+      );
+      // Only keep elements that are actually rendered (e.g. the form's inputs
+      // drop out of the tab cycle once the success panel replaces the form).
+      return Array.prototype.filter.call(nodes, function (el) {
+        return el.offsetParent !== null;
       });
+    }
+
+    function open(opener) {
+      lastOpener = opener || null;
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var first = focusables().filter(function (el) { return el.tagName === 'INPUT'; })[0] || closeBtn;
+      if (first) first.focus();
+      document.addEventListener('keydown', onKeydown);
+    }
+
+    function close() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeydown);
+      if (lastOpener) lastOpener.focus();
+    }
+
+    function onKeydown(e) {
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key !== 'Tab') return;
+      // Focus trap: keep Tab cycling inside the dialog.
+      var items = focusables();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    openers.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(btn);
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('mousedown', function (e) {
+      if (e.target === overlay) close();
     });
   }
 
@@ -201,7 +277,7 @@
     initNav();
     initTabs();
     initForms();
-    initCapabilityLinks();
+    initCapabilityModal();
     initReveal();
     initYear();
   });

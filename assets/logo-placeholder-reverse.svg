@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER LOGO (REVERSED, for navy backgrounds) — Cycle Breaker Initiative LLC
+  Replace with the reversed/white version of the official CBI tree-and-roots mark.
+  Used in the navy site header and footer. The light-background version is
+  assets/logo-placeholder.svg. See ASSETS_TODO.md.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Cycle Breaker Initiative placeholder logo (reversed): tree with roots inside circular arrows">
+  <!-- circular arrows (the cycle) -->
+  <path d="M 24 30 A 40 40 0 0 1 84 42" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 84 42 l 4 -9 M 84 42 l -9 -3" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 76 70 A 40 40 0 0 1 16 58" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 16 58 l -4 9 M 16 58 l 9 3" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <!-- canopy -->
+  <circle cx="50" cy="38" r="13" fill="#3FA35D"/>
+  <circle cx="39" cy="44" r="8" fill="#3FA35D"/>
+  <circle cx="61" cy="44" r="8" fill="#3FA35D"/>
+  <!-- trunk -->
+  <rect x="47.5" y="46" width="5" height="20" rx="1.5" fill="#FFFFFF"/>
+  <!-- roots -->
+  <path d="M 50 66 v 6 M 50 68 c -6 2 -10 6 -12 10 M 50 68 c 6 2 10 6 12 10 M 50 72 c -3 3 -4 6 -4 9 M 50 72 c 3 3 4 6 4 9" fill="none" stroke="#C9A227" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

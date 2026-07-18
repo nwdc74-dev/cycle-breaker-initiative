@@ -51,17 +51,27 @@ same page again (or connect the folder to a Git repository for automatic deploys
 
 ## Making the forms work (required before launch)
 
-The three forms (discovery consultation, partnership inquiry,
-facilitator/volunteer interest) are wired for **Formspree**:
+The forms (institutional impact assessment, partnership inquiry,
+facilitator/volunteer interest, and the capability-statement capture modal
+that appears on every page) are wired for **Formspree**:
 
-1. Create a free account at <https://formspree.io>.
-2. Create a form for each intake (or one shared form) and copy its ID —
+1. **Make sure `partnerships@cyclebreakerinitiative.com` exists** at your
+   domain host — every form and email link on the site points there.
+2. Create a free account at <https://formspree.io> and set its delivery
+   address to `partnerships@cyclebreakerinitiative.com`.
+3. Create a form for each intake (or one shared form) and copy its ID —
    it looks like `https://formspree.io/f/abcdwxyz`.
-3. In `index.html` and `partner-with-us.html`, replace every
-   `YOUR_FORM_ID` in the forms' `action` attributes with your real ID.
+4. Replace every `YOUR_FORM_ID` in the forms' `action` attributes:
+   two in `index.html`, one in `about.html`, three in `partner-with-us.html`.
 
 Until you do this, the forms deliberately show a "not connected yet" notice
 with your email address instead of pretending to send — nothing is lost silently.
+
+The capability statement itself is delivered after the modal form is
+submitted: set `CAPABILITY_STATEMENT_URL` at the top of `js/main.js` to show
+a download link, or leave it empty and email the PDF to each requester.
+(Heads-up: on a static site the modal is lead capture, not real access
+control — see the notes in `js/main.js` and `ASSETS_TODO.md`.)
 
 Note: the optional file-upload field on the partnership form requires a paid
 Formspree plan. On the free plan, delete that field (marked with a comment)
